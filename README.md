@@ -2,7 +2,7 @@
 
 A private, digital savings tracker. Instead of marking a paper chart that someone could find, tap a circle for every coin or bill you save and watch your total grow.
 
-**Live site:** https://YOUR-USERNAME.github.io/my-savings-challenge/
+**website:** https://alyxyzyz09.github.io/My-Savings-Challenge/
 
 ## Features
 - Classic 365-circle challenge (total 15,600) or a plan made just for you
