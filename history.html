@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>History | My Savings Challenge</title>
+<meta name="description" content="A private, digital savings challenge tracker. Tap circles to mark each coin or bill you save. No account needed.">
+<meta name="theme-color" content="#11120D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B7%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="history">
+<div class="wrap">
+<header><div><h1>History</h1><div class="date">Your savings journal, recorded on this device</div></div></header>
+<div class="card hsec" style="margin-top:0"><div class="astats" style="margin-top:0"><div class="tile"><div class="lbl">Today</div><b id="a1"></b></div><div class="tile"><div class="lbl">This week</div><b id="a2"></b></div><div class="tile"><div class="lbl">This month</div><b id="a3"></b></div><div class="tile"><div class="lbl">Total contributions</div><b id="a4"></b></div><div class="tile"><div class="lbl">Average per day</div><b id="a5"></b></div></div><div class="note" id="legnote"></div></div>
+<section class="card hsec"><h2>Filter</h2><div class="filters"><label class="f">Period<select id="fr"><option value="all">All time</option><option value="day">Today</option><option value="week">This week</option><option value="month">This month</option></select></label><label class="f">Type<select id="ft"><option value="all">Added and removed</option><option value="add">Added only</option><option value="rem">Removed only</option></select></label><label class="f">Denomination<select id="fd"></select></label></div></section>
+<section class="card hsec"><div class="sh"><h2>Summary</h2><div class="seg" role="group" aria-label="Summary period"><button type="button" class="btn on" data-by="day">Daily</button><button type="button" class="btn" data-by="week">Weekly</button><button type="button" class="btn" data-by="month">Monthly</button></div></div><div id="sum" style="margin-top:10px"></div></section>
+<section class="card hsec"><h2>Transactions</h2><div class="note" id="cnt" style="margin-top:6px"></div><div id="alist" aria-live="polite" style="margin-top:6px"></div><button class="btn" id="more" type="button" style="display:none;margin-top:10px"></button></section>
+<footer><b>4ftrimg09</b><br><a href="https://alyx09.carrd.co/#websites" target="_blank" rel="noopener">My website</a><br><span class="note">v1.3.1 · Your data stays in this browser</span></footer>
+</div>
+<script src="js/core.js"></script>
+<script src="js/history.js"></script>
+</body>
+</html>

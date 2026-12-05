@@ -3,286 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Savings Challenge | Private Digital Savings Tracker</title>
-<meta name="description" content="A private, digital savings challenge tracker. Tap circles to mark each coin or bill you save. Personalized plans, any currency, custom colors, and local backup. No account needed.">
+<title>Home | My Savings Challenge</title>
+<meta name="description" content="A personal savings challenge dashboard. Track progress, explore your savings plan, and keep your activity organized.">
 <meta name="author" content="4ftrimg09">
 <meta name="theme-color" content="#11120D">
 <meta property="og:type" content="website">
 <meta property="og:title" content="My Savings Challenge">
-<meta property="og:description" content="Track your savings privately by tapping digital circles instead of marking a paper chart. Works offline in your browser.">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🪙%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<meta property="og:description" content="A private, customizable savings challenge tracker.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B7%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
-<style>
-:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#11120D;--card:#1b1c15;--line:#565449;--accent:#D8CFBC;--text:#FFFBF4;--on:#11120D;
---mute:color-mix(in srgb,var(--text) 58%,var(--bg));--soft:color-mix(in srgb,var(--bg) 55%,var(--card));--edge:color-mix(in srgb,var(--line) 55%,var(--bg))}
-*,*::before,*::after{box-sizing:inherit}
-html,body{margin:0}
-body{background:var(--bg);color:var(--text);font-family:"Outfit",system-ui,"Segoe UI",sans-serif;line-height:1.5;min-height:100vh}
-a{color:var(--accent)}
-.svg-inline--fa{height:1em;width:1em;vertical-align:-.125em;fill:currentColor}
-.wrap{max-width:1280px;margin:0 auto;padding:24px 16px 48px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
-h1{font:400 1.9rem/1.1 "DM Serif Display",Georgia,serif;margin:0}
-.date{color:var(--mute);font-size:.85rem;margin-top:4px}
-.hbtn{display:flex;gap:8px}
-.ibtn{display:inline-flex;align-items:center;gap:8px;height:42px;min-width:42px;justify-content:center;padding:0 12px;background:var(--card);color:var(--text);border:1px solid var(--edge);border-radius:12px;font:inherit;font-size:.9rem;cursor:pointer;position:relative}
-.ibtn:hover{border-color:var(--accent)}
-.ibtn .t{display:none}
-.badge{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--accent);display:none}
-.card{background:var(--card);border:1px solid var(--edge);border-radius:20px}
-.dash{padding:24px;display:grid;gap:24px}
-.lbl{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.big{font:400 clamp(2.3rem,9vw,3.4rem)/1.1 "DM Serif Display",Georgia,serif;margin:6px 0 16px;overflow-wrap:anywhere}
-.bar{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;border:1px solid var(--edge)}
-.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
-.barrow{display:flex;justify-content:space-between;color:var(--mute);font-size:.85rem;margin-top:8px;gap:8px}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{background:var(--soft);border:1px solid var(--edge);border-radius:14px;padding:12px 14px;min-width:0}
-.tile b{display:block;font-size:1.15rem;margin-top:2px;overflow-wrap:anywhere}
-.goalrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:16px}
-label.f{display:flex;flex-direction:column;font-size:.75rem;color:var(--mute);gap:6px}
-input,select,textarea{background:var(--soft);border:1px solid var(--edge);color:var(--text);border-radius:12px;padding:10px 12px;font:inherit;max-width:100%}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
-input.g{width:150px}
-input[type=color]{padding:2px;width:100%;height:42px;cursor:pointer}
-.btn{background:var(--soft);color:var(--text);border:1px solid var(--edge);border-radius:12px;padding:10px 16px;font:inherit;font-size:.9rem;cursor:pointer}
-.btn:hover{border-color:var(--accent)}
-.btn.pri{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600}
-.btn.danger{color:#e9a29b}
-.note{color:var(--mute);font-size:.8rem}
-.notice{background:var(--card);border:1px solid var(--accent);border-radius:16px;padding:14px 16px;margin-bottom:18px;display:none;gap:12px;align-items:center;flex-wrap:wrap;font-size:.9rem}
-.notice.show{display:flex}.notice p{margin:0;flex:1 1 240px;color:var(--mute)}.notice b{color:var(--text)}
-main{display:grid;gap:16px;margin-top:20px;grid-template-columns:1fr}
-section{padding:18px}
-section.done{border-color:var(--c)}
-.sh{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.sh h2{margin:0;font:400 1.6rem/1 "DM Serif Display",Georgia,serif;color:var(--c);display:flex;align-items:center;gap:10px}
-.sh h2 .svg-inline--fa{font-size:1rem;opacity:.9}
-.sh .btn{padding:6px 10px;font-size:.78rem;color:var(--mute)}
-.sp{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mute);margin:10px 0 8px;gap:6px;flex-wrap:wrap}
-.mini{height:5px;border-radius:9px;background:var(--soft);margin-bottom:16px;overflow:hidden}
-.mini i{display:block;height:100%;width:0;background:var(--c);transition:width .2s}
-.circles{display:flex;flex-wrap:wrap;gap:8px}
-.dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--c);background:transparent;padding:0;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent;transition:transform .1s}
-.dot:active{transform:scale(.9)}
-.dot:focus-visible{outline:2px solid var(--text);outline-offset:2px}
-.dot.on{background:var(--c)}
-.dot.on::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
-footer{margin-top:40px;text-align:center;color:var(--mute);font-size:.9rem;line-height:1.7}
-footer b{color:var(--text);font-weight:600}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-start;justify-content:center;padding:20px;z-index:20;overflow:auto}
-.overlay.show{display:flex}
-.modal{background:var(--card);border:1px solid var(--edge);border-radius:20px;padding:24px;max-width:580px;width:100%;margin:auto}
-.modal h3{font:400 1.5rem "DM Serif Display",Georgia,serif;margin:0 0 6px}
-.modal p{color:var(--mute);margin:0 0 16px;font-size:.92rem}
-.modal h4{margin:22px 0 10px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:500}
-.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.grid2 input,.grid2 select{width:100%}
-.q{margin:14px 0;font-size:.92rem}
-.likert{display:flex;gap:8px;align-items:center;margin-top:8px}.likert small{color:var(--mute);font-size:.7rem}
-.lk{width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:var(--soft);color:var(--mute);cursor:pointer;font:inherit}
-.lk.on{background:var(--accent);color:var(--on);border-color:var(--accent)}
-.pv{background:var(--soft);border:1px solid var(--edge);border-radius:14px;padding:14px;margin-top:16px;font-size:.9rem}
-.pv b{color:var(--accent)}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
-.ann{border-top:1px solid var(--edge);padding:12px 0;font-size:.92rem}.ann small{color:var(--mute)}
-textarea{width:100%;min-height:90px;font-size:.75rem;font-family:ui-monospace,monospace}
-@media(min-width:700px){.ibtn .t{display:inline}main{grid-template-columns:repeat(2,1fr)}h1{font-size:2.3rem}.wrap{padding:36px 28px 56px}}
-@media(min-width:960px){main{grid-template-columns:repeat(3,1fr)}.dash{grid-template-columns:1.25fr 1fr;align-items:center;padding:30px;gap:40px}}
-@media(min-width:1280px){main{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:420px){.dot{width:28px;height:28px}.dot.on::after{inset:5px}.circles{gap:7px}.grid2{grid-template-columns:1fr}.dash{padding:18px}}
-</style>
 </head>
-<body>
-<div class="wrap">
-<header><div><h1>My Savings Challenge</h1><div class="date" id="date"></div></div>
-<div class="hbtn">
- <button class="ibtn" id="bSetup" aria-label="Setup and survey" title="Setup &amp; survey"><i class="fa-solid fa-sliders"></i><span class="t">Setup</span></button>
- <button class="ibtn" id="bTheme" aria-label="Appearance" title="Appearance"><i class="fa-solid fa-palette"></i><span class="t">Colors</span></button>
- <button class="ibtn" id="bBackup" aria-label="Backup" title="Backup"><i class="fa-solid fa-floppy-disk"></i><span class="t">Backup</span></button>
- <button class="ibtn" id="bNews" aria-label="Updates" title="Updates"><i class="fa-solid fa-bullhorn"></i><span class="t">Updates</span><i class="badge" id="badge"></i></button>
-</div></header>
-<div class="notice" id="notice"><i class="fa-solid fa-circle-info"></i><p><b>Backup reminder:</b> your progress lives only in this browser and there is no account, so you are responsible for your backup. Export it regularly so you never lose your progress or settings.</p><button class="btn pri" id="nBackup">Back up now</button><button class="btn" id="nX">Dismiss</button></div>
-<div class="card dash">
- <div>
-  <div class="lbl">Total saved</div><div class="big" id="saved"></div>
-  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="barfill"></i></div>
-  <div class="barrow"><span id="barlbl"></span><span id="pct"></span></div>
- </div>
- <div>
-  <div class="tiles"><div class="tile"><div class="lbl">Remaining</div><b id="remain"></b></div><div class="tile"><div class="lbl">Circles marked</div><b id="marked"></b></div></div>
-  <div class="goalrow">
-   <label class="f">Savings goal<input class="g" id="goal" type="number" min="1" step="any" inputmode="decimal"></label>
-   <button class="btn" id="goalReset">Use plan total</button>
-   <button class="btn danger" id="reset"><i class="fa-solid fa-rotate-left"></i> Reset all</button>
-  </div>
-  <div class="note" id="maxnote" style="margin-top:10px"></div>
- </div>
+<body data-page="index">
+<div class="wrap home-wrap">
+  <header class="home-head">
+    <div>
+      <div class="eyebrow">YOUR PERSONAL SAVINGS SPACE</div>
+      <h1>My Savings Challenge</h1>
+      <div class="date" id="welcome">Your savings, all in one place.</div>
+    </div>
+    <a class="ibtn settings-shortcut" href="settings.html" aria-label="Open settings" title="Settings"><i class="fa-solid fa-gear"></i></a>
+  </header>
+
+  <section class="search card" aria-label="Search the application">
+    <label class="search-label" for="q"><i class="fa-solid fa-magnifying-glass"></i><span>Search your savings, activity, or settings</span></label>
+    <input id="q" type="search" placeholder="Try “₱500”, “backup”, or “history”…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="res">
+    <div id="res" class="search-results" role="listbox" hidden></div>
+    <div class="search-hint">Search pages, denominations, settings, and recent activity.</div>
+  </section>
+
+  <section class="home-hero card">
+    <div class="hero-copy">
+      <div class="eyebrow">YOUR CHALLENGE</div>
+      <h2 id="heroT">Start your savings challenge</h2>
+      <p id="heroP">Open the challenge and mark your first circle.</p>
+      <a class="btn pri hero-button" href="savings.html" id="heroBt">Start saving <i class="fa-solid fa-arrow-right"></i></a>
+      <div id="getting" class="getting"><i class="fa-solid fa-circle-info"></i> Your progress is stored locally in this browser. Export a backup regularly.</div>
+    </div>
+    <div class="hero-mark" aria-hidden="true"><i class="fa-solid fa-piggy-bank"></i><span>One circle at a time.</span></div>
+  </section>
+
+  <section class="home-section">
+    <div class="section-title"><div><div class="eyebrow">AT A GLANCE</div><h2>Savings overview</h2></div><a href="savings.html" class="text-link">Open challenge <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+    <div class="card overview-card">
+      <div class="overview-total">
+        <span class="lbl">Total saved</span>
+        <strong class="home-big" id="saved">₱0</strong>
+        <div class="bar" id="bar" role="progressbar" aria-label="Savings progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barfill"></i></div>
+        <div class="barrow"><span id="barlbl">₱0 of ₱15,600</span><b id="pct">0.0% complete</b></div>
+        <div class="ms" id="ms" aria-hidden="true"><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+        <p id="next" class="note milestone-note">Next milestone: 25%</p>
+      </div>
+      <div class="overview-stats">
+        <div class="tile"><div class="lbl">Savings goal</div><b id="goal">₱15,600</b></div>
+        <div class="tile"><div class="lbl">Remaining</div><b id="remain">₱15,600</b></div>
+        <div class="tile"><div class="lbl">Circles completed</div><b id="done">0 / 365</b></div>
+        <div class="tile"><div class="lbl">Circles remaining</div><b id="left">365</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section">
+    <div class="section-title"><div><div class="eyebrow">QUICK ACCESS</div><h2>Go to</h2></div></div>
+    <div class="quick-grid">
+      <a class="quick-card" href="savings.html"><span class="quick-icon"><i class="fa-solid fa-piggy-bank"></i></span><b>Savings challenge</b><small>Mark circles and manage denominations.</small><i class="fa-solid fa-arrow-up-right-from-square quick-arrow"></i></a>
+      <a class="quick-card" href="history.html"><span class="quick-icon"><i class="fa-solid fa-clock-rotate-left"></i></span><b>Savings history</b><small>Review contributions and activity.</small><i class="fa-solid fa-arrow-up-right-from-square quick-arrow"></i></a>
+      <a class="quick-card" href="settings.html"><span class="quick-icon"><i class="fa-solid fa-sliders"></i></span><b>Settings</b><small>Customize themes, plans, and backups.</small><i class="fa-solid fa-arrow-up-right-from-square quick-arrow"></i></a>
+      <a class="quick-card" href="settings.html#backup"><span class="quick-icon"><i class="fa-solid fa-box-archive"></i></span><b>Backup & restore</b><small>Keep a portable copy of your progress.</small><i class="fa-solid fa-arrow-up-right-from-square quick-arrow"></i></a>
+    </div>
+  </section>
+
+  <section class="home-section home-bottom-grid">
+    <div class="card home-panel">
+      <div class="section-title"><div><div class="eyebrow">THIS MONTH</div><h2>Monthly snapshot</h2></div></div>
+      <div class="monthly-stats">
+        <div><span class="lbl">Net savings this month</span><b id="mSaved">₱0</b></div>
+        <div><span class="lbl">Positive entries</span><b id="mCount">0</b></div>
+      </div>
+      <p class="note" id="chal">PHP · 8 denominations</p>
+    </div>
+    <div class="card home-panel">
+      <div class="section-title"><div><div class="eyebrow">A SMALL REMINDER</div><h2>Keep going</h2></div></div>
+      <p class="moti" id="moti">Every circle counts.</p>
+      <p class="note" id="lastbk">Last backup: none yet</p>
+    </div>
+  </section>
+
+  <section class="home-section card recent-card">
+    <div class="section-title"><div><div class="eyebrow">LATEST ENTRIES</div><h2>Recent activity</h2></div><a href="history.html" class="text-link">View all <i class="fa-solid fa-arrow-right"></i></a></div>
+    <div id="recent" class="recent-list" aria-live="polite"></div>
+  </section>
+
+  <footer><b>4ftrimg09</b><br><a href="https://alyx09.carrd.co/#websites" target="_blank" rel="noopener">My website</a><br><span class="note">v1.3.1 · Your data stays in this browser</span></footer>
 </div>
-<main id="grid"></main>
-<footer><b>4ftrimg09</b><br><a href="https://alyx09.carrd.co/#websites" target="_blank" rel="noopener">My website</a></footer>
-</div>
-<div class="overlay" id="ov"><div class="modal" id="mb" role="dialog" aria-modal="true"></div></div>
-<script>
-(function(){
-var KEY="savingsChallenge.v2",$=function(i){return document.getElementById(i)};
-var PRE={PHP:{s:"₱",l:[1,5,10,20,50,100,500,1000]},USD:{s:"$",l:[1,5,10,20,50,100]},EUR:{s:"€",l:[1,2,5,10,20,50,100]},GBP:{s:"£",l:[1,2,5,10,20,50]},JPY:{s:"¥",l:[10,50,100,500,1000,5000,10000]},Custom:{s:"¤",l:[1,5,10,20,50,100]}};
-var SIL="#c4c7cc",GLD="#d4b45c",RED="#d9776f",ORG="#e0a070",BLU="#7fa8de",VIO="#a998d9",GRN="#8fc29a",YEL="#e8cf6e";
-var COL={PHP:{1:SIL,5:GLD,10:"#b9bcc2",20:ORG,50:RED,100:VIO,200:GRN,500:YEL,1000:BLU},
- USD:{.01:"#c98f6b",.05:"#b9bcc2",.1:SIL,.25:"#b0b4ba",.5:"#c9cdd2",1:"#5f8f6c",5:"#6e9b78",10:"#7fa985",20:"#92b794",50:"#a6c6a2",100:"#bcd5b4"},
- EUR:{1:SIL,2:GLD,5:"#aab0b7",10:RED,20:BLU,50:ORG,100:GRN,200:YEL,500:VIO},
- GBP:{1:GLD,2:SIL,5:"#7fc4c4",10:ORG,20:VIO,50:RED},
- JPY:{10:"#c98f6b",50:SIL,100:"#b5b9bf",500:"#cdb97a",1000:BLU,5000:VIO,10000:"#c9a27a"}};
-var FB=["#f2b8c6","#f5cfa0","#f3e4a1","#bfe3b4","#a8dcd1","#a9cbee","#c9b8ee","#eab4e0"];
-function colorFor(code,v,i){return(COL[code]&&COL[code][v])||FB[i%8]}
-function isCoin(code,v){return({PHP:v<=10,USD:v<1,EUR:v<=2,GBP:v<=2,JPY:v<=500})[code]===true}
-var THEMES={"Smoky Olive":{bg:"#11120D",card:"#1b1c15",line:"#565449",accent:"#D8CFBC",text:"#FFFBF4"},"Plant Green":{bg:"#2b312b",card:"#232620",line:"#5e6b5c",accent:"#b5d9a8",text:"#eef1e8"},"Sunny Charcoal":{bg:"#121212",card:"#1e1e1e",line:"#4a4a4a",accent:"#EDB91E",text:"#f3f1ec"}};
-var CLASSIC=[[1,100],[5,100],[10,50],[20,50],[50,30],[100,20],[500,10],[1000,5]].map(function(a){return{v:a[0],n:a[1]}});
-var Q=[["I spend most of my money before I think about saving.",-1],["Most of my expenses are small and frequent (fares, snacks, load).",-1],["My change usually comes back as coins.",-1],["I mostly handle bills rather than coins.",1],["I often go whole days without spending anything.",1],["When I try, I can set aside a big amount at once.",1],["I spend more than I plan to.",-1],["I’d rather save a little every day than a lot once in a while.",-1]];
-var ANN=[{id:3,d:"Dec 2, 2026",t:"A fresh look",b:"Pick your own colors in Colors. Each denomination now uses its real coin or bill color."},{id:2,d:"Dec 2, 2026",t:"Personalized plans",b:"Open Setup, answer 8 quick questions, and your circles get divided to match how you spend, in any currency."},{id:1,d:"Dec 2, 2026",t:"Back up your progress",b:"Export a backup from time to time. It includes your survey settings, colors and every marked circle."}];
-var state=fresh();
-function fresh(){return{goal:15600,cur:{code:"PHP",sym:"₱",ladder:PRE.PHP.l.slice()},plan:CLASSIC.map(function(p){return{v:p.v,n:p.n}}),marks:null,survey:{ans:[],s:null},theme:Object.assign({},THEMES["Smoky Olive"]),lastExport:0,seen:0}}
-function blankMarks(plan){var m={};plan.forEach(function(p){m[p.v]=new Array(p.n).fill(false)});return m}
-state.marks=blankMarks(state.plan);
-function fmt(x){return state.cur.sym+(Math.round(x*100)/100).toLocaleString("en-US")}
-function clean(o){
- if(!o||!Array.isArray(o.plan)||!o.plan.length)return null;
- var plan=[];o.plan.forEach(function(p){var v=+p.v,n=Math.floor(+p.n);if(v>0&&n>=1&&n<=1000&&!plan.some(function(q){return q.v===v}))plan.push({v:v,n:n})});
- if(!plan.length)return null;plan.sort(function(a,b){return a.v-b.v});
- var s=fresh();s.plan=plan;s.marks=blankMarks(plan);
- plan.forEach(function(p){var a=o.marks&&o.marks[p.v];if(Array.isArray(a))for(var i=0;i<p.n;i++)s.marks[p.v][i]=a[i]===true});
- if(+o.goal>0)s.goal=+o.goal;
- var c=o.cur||{};s.cur={code:String(c.code||"Custom").slice(0,8),sym:String(c.sym||"¤").slice(0,4),ladder:Array.isArray(c.ladder)&&c.ladder.length?c.ladder.map(Number).filter(function(x){return x>0}):PRE.PHP.l.slice()};
- if(o.survey&&Array.isArray(o.survey.ans))s.survey={ans:o.survey.ans.slice(0,Q.length).map(function(x){return x>=1&&x<=5?x:0}),s:typeof o.survey.s==="number"?o.survey.s:null};
- if(o.theme)Object.keys(s.theme).forEach(function(k){if(/^#[0-9a-f]{6}$/i.test(o.theme[k]))s.theme[k]=o.theme[k]});
- s.lastExport=+o.lastExport||0;s.seen=+o.seen||0;return s}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
-function load(){try{var r=localStorage.getItem(KEY);if(r){var s=clean(JSON.parse(r));if(s)state=s}}catch(e){}}
-
-/* theme */
-function lum(h){var n=parseInt(h.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return(.299*r+.587*g+.114*b)/255}
-function applyTheme(){var t=state.theme,r=document.documentElement.style;
- r.setProperty("--bg",t.bg);r.setProperty("--card",t.card);r.setProperty("--line",t.line);r.setProperty("--accent",t.accent);r.setProperty("--text",t.text);
- r.setProperty("--on",lum(t.accent)>.55?"#11120D":"#FFFBF4");r.colorScheme=lum(t.bg)>.5?"light":"dark"}
-function openTheme(){
- var lab={bg:"Background",card:"Cards",line:"Borders",accent:"Accent",text:"Text"};
- modal('<h3>Colors</h3><p>Make it yours. Changes apply instantly and are saved.</p><h4>Presets</h4><div class="chips">'+Object.keys(THEMES).map(function(k){return'<button class="btn" data-p="'+k+'">'+k+"</button>"}).join("")+'</div><h4>Custom</h4><div class="cols">'+Object.keys(lab).map(function(k){return'<label class="f">'+lab[k]+'<input type="color" data-k="'+k+'" value="'+state.theme[k]+'"></label>'}).join("")+'</div><div class="row"><button class="btn pri" id="cx">Done</button></div>',function(m){
-  m.addEventListener("input",function(e){var k=e.target.dataset.k;if(k){state.theme[k]=e.target.value;applyTheme();save()}});
-  m.addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(!b)return;state.theme=Object.assign({},THEMES[b.dataset.p]);applyTheme();save();[].forEach.call(m.querySelectorAll("[data-k]"),function(i){i.value=state.theme[i.dataset.k]})});
-  $("cx").onclick=closeM})}
-
-/* plan generator */
-function calcS(ans){var t=0,n=0;ans.forEach(function(a,i){if(a>=1){var x=(a-1)/4;t+=Q[i][1]>0?x:1-x;n++}});return n?t/n:0.5}
-function makePlan(T,ladder,s){
- ladder=ladder.filter(function(d,i,a){return d>0&&a.indexOf(d)===i}).sort(function(a,b){return a-b});
- if(!ladder.length||!(T>0))return null;
- var u=ladder.filter(function(d){return d<=T/2});if(!u.length)u=[ladder[0]];
- var c=s*(u.length-1),w=u.map(function(d,i){return Math.exp(-Math.pow(i-c,2)/2.88)}),W=w.reduce(function(a,b){return a+b},0);
- var cnt={};u.forEach(function(d,i){cnt[d]=Math.min(100,Math.floor(T*w[i]/W/d))});
- var R=T;u.forEach(function(d){R-=cnt[d]*d});R=Math.round(R*100)/100;
- var order=u.map(function(d,i){return[d,w[i]]}).sort(function(a,b){return b[1]-a[1]}).map(function(x){return x[0]});
- order.forEach(function(d){var k=Math.min(Math.floor(R/d+1e-9),100-cnt[d]);if(k>0){cnt[d]+=k;R=Math.round((R-k*d)*100)/100}});
- ladder.slice().reverse().forEach(function(d){var k=Math.floor(R/d+1e-9);if(k>0){cnt[d]=(cnt[d]||0)+k;R=Math.round((R-k*d)*100)/100}});
- var plan=Object.keys(cnt).map(Number).filter(function(d){return cnt[d]>0}).sort(function(a,b){return a-b}).map(function(d){return{v:d,n:Math.min(cnt[d],1000)}});
- return{plan:plan,total:plan.reduce(function(a,p){return a+p.v*p.n},0),left:R}}
-function label(s){return s<.34?"Small-change saver":s<.67?"Balanced saver":"Big-bill saver"}
-
-/* grid */
-var grid=$("grid"),els={};
-function buildGrid(){
- grid.innerHTML="";els={};
- state.plan.forEach(function(p,idx){
-  var coin=isCoin(state.cur.code,p.v),sec=document.createElement("section");sec.className="card";sec.style.setProperty("--c",colorFor(state.cur.code,p.v,idx));
-  sec.innerHTML='<div class="sh"><h2><i class="fa-solid '+(coin?"fa-coins":"fa-money-bill")+'" title="'+(coin?"Coin":"Bill")+'"></i>'+fmt(p.v)+'</h2><button class="btn clr" type="button" aria-label="Clear '+fmt(p.v)+' circles"><i class="fa-solid fa-eraser"></i> Clear</button></div><div class="sp"><span class="cnt"></span><span class="amt"></span></div><div class="mini"><i></i></div><div class="circles"></div>';
-  var box=sec.querySelector(".circles"),dots=[];
-  for(var i=0;i<p.n;i++){var b=document.createElement("button");b.type="button";b.className="dot";b.dataset.d=p.v;b.dataset.i=i;
-   b.setAttribute("aria-label",fmt(p.v)+" circle "+(i+1)+" of "+p.n);b.setAttribute("aria-pressed","false");box.appendChild(b);dots.push(b)}
-  sec.querySelector(".clr").onclick=function(){state.marks[p.v].fill(false);paint();save()};
-  grid.appendChild(sec);els[p.v]={sec:sec,dots:dots,cnt:sec.querySelector(".cnt"),amt:sec.querySelector(".amt"),mini:sec.querySelector(".mini i")}});
-}
-grid.addEventListener("click",function(e){var t=e.target.closest(".dot");if(!t)return;var v=t.dataset.d,i=+t.dataset.i;state.marks[v][i]=!state.marks[v][i];paint();save()});
-function paint(){
- var total=0,max=0,cnum=0,mk=0;
- state.plan.forEach(function(p){
-  var m=state.marks[p.v],c=0,e=els[p.v];
-  for(var i=0;i<p.n;i++){var on=m[i];if(on)c++;if(e.dots[i].classList.contains("on")!==on){e.dots[i].classList.toggle("on",on);e.dots[i].setAttribute("aria-pressed",on)}}
-  total+=c*p.v;max+=p.n*p.v;cnum+=p.n;mk+=c;
-  e.cnt.textContent=c+" / "+p.n+" circles";e.amt.textContent=fmt(c*p.v)+" of "+fmt(p.n*p.v);e.mini.style.width=(c/p.n*100)+"%";e.sec.classList.toggle("done",c===p.n)});
- total=Math.round(total*100)/100;
- var goal=state.goal,rem=Math.max(goal-total,0),pct=Math.min(total/goal*100,100);
- $("saved").textContent=fmt(total);$("remain").textContent=rem===0?"Goal reached!":fmt(rem);$("pct").textContent=pct.toFixed(1)+"% complete";$("marked").textContent=mk+" / "+cnum;
- $("barfill").style.width=pct+"%";$("bar").setAttribute("aria-valuenow",pct.toFixed(1));$("barlbl").textContent=fmt(total)+" of "+fmt(goal);
- $("maxnote").textContent="All "+cnum+" circles add up to "+fmt(max)+(Math.abs(max-goal)>1e-9?" (your goal is set to "+fmt(goal)+")":"")+"."}
-function applyPlan(plan,goal){state.plan=plan;state.marks=blankMarks(plan);state.goal=goal;$("goal").value=goal;buildGrid();paint();save()}
-
-/* modal helpers */
-var ov=$("ov"),mb=$("mb");
-function modal(h,w){mb.innerHTML=h;ov.classList.add("show");if(w)w(mb)}
-function closeM(){ov.classList.remove("show")}
-ov.addEventListener("click",function(e){if(e.target===ov)closeM()});
-function ask(t,m,ok,cb){modal("<h3>"+t+"</h3><p>"+m+'</p><div class="row"><button class="btn" id="x">Cancel</button><button class="btn danger" id="ok">'+ok+"</button></div>",function(){$("x").onclick=closeM;$("ok").onclick=function(){closeM();cb()}})}
-function hasMarks(){return state.plan.some(function(p){return state.marks[p.v].some(Boolean)})}
-
-/* setup + survey */
-function openSetup(){
- var ans=state.survey.ans.slice(),cur=state.cur,pend=null;
- var qh=Q.map(function(q,i){return '<div class="q"><div>'+(i+1)+". "+q[0]+'</div><div class="likert"><small>Disagree</small>'+[1,2,3,4,5].map(function(n){return '<button type="button" class="lk'+(ans[i]===n?" on":"")+'" data-q="'+i+'" data-n="'+n+'">'+n+"</button>"}).join("")+"<small>Agree</small></div></div>"}).join("");
- modal('<h3>Setup &amp; survey</h3><p>Choose your currency and how much to save. The survey decides how it is split into coins and bills.</p><h4>Currency</h4><div class="grid2"><label class="f">Currency<select id="sc">'+Object.keys(PRE).map(function(k){return"<option"+(k===cur.code?" selected":"")+">"+k+"</option>"}).join("")+'</select></label><label class="f">Symbol<input id="ss" maxlength="4" value="'+cur.sym+'"></label></div><label class="f" style="margin-bottom:12px">Denominations you have (comma-separated)<input id="sl" value="'+cur.ladder.join(", ")+'"></label><div class="note" style="margin:-4px 0 12px">Add or remove any you use, for example 200 if you have a ₱200 bill.</div><label class="f">Amount to save<input id="sT" type="number" min="1" step="any" value="'+state.goal+'"></label><h4>How do you spend?</h4>'+qh+'<div class="pv" id="pv"></div><div class="row"><button class="btn" id="cl">Classic 365-circle plan</button><button class="btn" id="cx">Cancel</button><button class="btn pri" id="ap">Apply plan</button></div>',function(m){
-  function upd(){
-   var lad=$("sl").value.split(/[\s,]+/).map(Number).filter(function(x){return x>0}),T=+$("sT").value,s=ans.some(function(a){return a>=1})?calcS(ans):0.5;
-   pend=makePlan(T,lad,s);var pv=$("pv");
-   if(!pend){pv.textContent="Enter an amount and at least one denomination.";return}
-   var sym=$("ss").value||"¤",f=function(x){return sym+(Math.round(x*100)/100).toLocaleString("en-US")};
-   pend.s=s;pend.sym=sym;pend.lad=lad;
-   pv.innerHTML="<b>"+label(s)+"</b><br>"+pend.plan.map(function(p){return p.v+" × "+p.n}).join(" + ")+"<br>= <b>"+f(pend.total)+"</b> across "+pend.plan.reduce(function(a,p){return a+p.n},0)+" circles"+(pend.left>0?'<br><span class="note">Your denominations can’t make exactly '+f(T)+"; the closest is "+f(pend.total)+".</span>":"")+(ans.some(function(a){return a>=1})?"":'<br><span class="note">Answer the survey to personalize this split.</span>')}
-  m.addEventListener("click",function(e){var b=e.target.closest(".lk");if(!b)return;var q=+b.dataset.q;ans[q]=+b.dataset.n;[].forEach.call(m.querySelectorAll('.lk[data-q="'+q+'"]'),function(x){x.classList.toggle("on",x===b)});upd()});
-  m.addEventListener("input",upd);
-  $("sc").onchange=function(){var p=PRE[this.value];$("ss").value=p.s;$("sl").value=p.l.join(", ");upd()};
-  $("cx").onclick=closeM;
-  $("cl").onclick=function(){var go=function(){closeM();state.cur={code:"PHP",sym:"₱",ladder:PRE.PHP.l.slice()};state.survey={ans:ans,s:ans.some(Boolean)?calcS(ans):null};applyPlan(CLASSIC.map(function(p){return{v:p.v,n:p.n}}),15600)};hasMarks()?ask("Switch plan?","Your marked circles will be cleared. Export a backup first if you want to keep them.","Switch",go):go()};
-  $("ap").onclick=function(){if(!pend)return;var p=pend,go=function(){closeM();state.cur={code:$("sc").value,sym:p.sym,ladder:p.lad};state.survey={ans:ans,s:ans.some(Boolean)?p.s:null};applyPlan(p.plan,p.total)};hasMarks()?ask("Apply new plan?","Changing the plan clears your marked circles. Export a backup first if you want to keep them.","Apply plan",go):go()};
-  upd()})}
-
-/* backup */
-function exportJSON(){return JSON.stringify({app:"my-savings-challenge",version:3,exportedAt:new Date().toISOString(),goal:state.goal,cur:state.cur,plan:state.plan,marks:state.marks,survey:state.survey,theme:state.theme},null,1)}
-function stamp(){state.lastExport=Date.now();save();$("notice").classList.remove("show")}
-function openBackup(){
- var j=exportJSON();
- modal('<h3>Backup</h3><p><b>Reminder:</b> you are responsible for your own backup. Save the file somewhere safe (cloud drive, email to yourself) so you won’t lose your progress.</p><h4>Export</h4><textarea id="ex" readonly></textarea><div class="row" style="margin-top:10px"><button class="btn" id="cp">Copy</button><button class="btn pri" id="dl">Download file</button></div><h4>Import</h4><input type="file" id="fi" accept=".json,application/json" style="width:100%;margin-bottom:10px"><textarea id="im" placeholder="…or paste your exported backup here"></textarea><div class="row"><button class="btn" id="cx">Close</button><button class="btn pri" id="go">Import</button></div><p class="note" id="msg" style="margin:10px 0 0"></p>',function(){
-  $("ex").value=j;var msg=function(t){$("msg").textContent=t};
-  $("cp").onclick=function(){var ok=function(){stamp();msg("Copied. Paste it into a note or file and keep it safe.")};
-   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(j).then(ok,function(){$("ex").select();document.execCommand("copy");ok()});else{$("ex").select();document.execCommand("copy");ok()}};
-  $("dl").onclick=function(){try{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([j],{type:"application/json"}));a.download="my-savings-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();stamp();msg("Download started. If nothing downloads here, use Copy instead.")}catch(e){msg("Download isn’t available here. Use Copy instead.")}};
-  function imp(t){var o;try{o=clean(JSON.parse(t))}catch(e){}
-   if(!o){msg("That doesn’t look like a valid backup.");return}
-   ask("Import backup?","This replaces your current plan, survey, colors and marked circles.","Import",function(){state=o;state.lastExport=Date.now();$("goal").value=state.goal;applyTheme();buildGrid();paint();save()})}
-  $("fi").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){imp(String(r.result))};r.readAsText(f)};
-  $("go").onclick=function(){imp($("im").value)};$("cx").onclick=closeM})}
-
-/* updates */
-function newest(){return Math.max.apply(null,ANN.map(function(a){return+a.id||0}))}
-function badge(){$("badge").style.display=newest()>state.seen?"block":"none"}
-function openNews(){state.seen=newest();save();badge();modal("<h3>Updates</h3>"+ANN.map(function(a){return'<div class="ann"><b>'+a.t+"</b> <small>"+a.d+"</small><br>"+a.b+"</div>"}).join("")+'<div class="row"><button class="btn" id="cx">Close</button></div>',function(){$("cx").onclick=closeM})}
-
-function init(){
- load();applyTheme();buildGrid();
- $("date").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
- var gi=$("goal");gi.value=state.goal;
- gi.addEventListener("input",function(){var g=parseFloat(gi.value);if(g>0){state.goal=g;paint();save()}});
- gi.addEventListener("blur",function(){gi.value=state.goal});
- $("goalReset").onclick=function(){state.goal=state.plan.reduce(function(a,p){return a+p.v*p.n},0);gi.value=state.goal;paint();save()};
- $("reset").onclick=function(){ask("Reset everything?","All marked circles will be cleared and your total goes back to zero. Your plan stays.","Yes, reset",function(){state.marks=blankMarks(state.plan);paint();save()})};
- $("bSetup").onclick=openSetup;$("bTheme").onclick=openTheme;$("bBackup").onclick=openBackup;$("bNews").onclick=openNews;$("nBackup").onclick=openBackup;$("nX").onclick=function(){$("notice").classList.remove("show")};
- if(Date.now()-state.lastExport>7*864e5)$("notice").classList.add("show");
- try{fetch("announcements.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(a){if(Array.isArray(a)&&a.length){ANN=a;badge()}}).catch(function(){})}catch(e){}
- badge();paint()}
-init();
-})();
-</script>
+<script src="js/core.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>

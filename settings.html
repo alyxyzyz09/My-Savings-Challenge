@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Settings | My Savings Challenge</title>
+<meta name="description" content="A private, digital savings challenge tracker. Tap circles to mark each coin or bill you save. No account needed.">
+<meta name="theme-color" content="#11120D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B7%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="settings">
+<div class="wrap">
+<header><div><h1>Settings</h1><div class="date">One place for the whole app. Changes apply on every page.</div></div></header>
+<main class="setg">
+<section class="card hsec" id="appearance"><h2>Appearance</h2><p class="note">Pick a preset or choose your own colors. Saved instantly.</p><div class="chips" id="presets"></div><div class="cols" id="cols"></div></section>
+<section class="card hsec" id="currency"><h2>Currency &amp; plan</h2><p class="note" id="curinfo"></p><button class="btn pri" id="bPlan" type="button"><i class="fa-solid fa-sliders"></i> Change currency, denominations or plan</button><p class="note">Includes the optional ₱200 banknote, custom denominations and the personalized survey. Applying a new plan clears marked circles and activity (you are asked first).</p></section>
+<section class="card hsec" id="preferences"><h2>Savings preferences</h2><div class="goalrow"><label class="f">Savings goal<input class="g" id="goal" type="number" min="1" step="any" inputmode="decimal"></label><button class="btn" id="goalReset" type="button">Use plan total</button></div><p class="note" id="plantot"></p><div class="goalrow"><button class="btn" id="expAll" type="button">Open all circle sections by default</button><button class="btn" id="colAll" type="button">Collapse all by default</button></div></section>
+<section class="card hsec" id="backup"><h2>Backup &amp; restore</h2><p class="note" id="lbk"></p><div class="goalrow"><button class="btn pri" id="dl" type="button"><i class="fa-solid fa-download"></i> Download backup</button><button class="btn" id="bImp" type="button"><i class="fa-solid fa-upload"></i> Import, copy or paste backup</button></div><p class="note">Backups include your plan, marked circles, activity, colors and settings. Older backups still import.</p></section>
+<section class="card hsec" id="privacy"><h2>Privacy</h2><p class="note" style="font-size:.9rem">Your data is stored only in this browser on this device (localStorage). It is not encrypted, not password-protected and not synced to any cloud, and clearing site data or private browsing can erase it. There is no account and no tracking. Export a backup regularly.</p></section>
+<section class="card hsec" id="updates"><h2>Updates</h2><button class="btn" id="bNews" type="button"><i class="fa-solid fa-bullhorn"></i> What’s new <i class="badge" id="badge" style="position:static;display:none;margin-left:4px"></i></button></section>
+</main>
+<footer><b>4ftrimg09</b><br><a href="https://alyx09.carrd.co/#websites" target="_blank" rel="noopener">My website</a><br><span class="note">v1.3.1 · Your data stays in this browser</span></footer>
+</div>
+<script src="js/core.js"></script>
+<script src="js/settings.js"></script>
+</body>
+</html>

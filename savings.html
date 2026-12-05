@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Savings Challenge | My Savings Challenge</title>
+<meta name="description" content="A private, digital savings challenge tracker. Tap circles to mark each coin or bill you save. Personalized plans, any currency, custom colors, and local backup. No account needed.">
+<meta name="author" content="4ftrimg09">
+<meta name="theme-color" content="#11120D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="My Savings Challenge">
+<meta property="og:description" content="Track your savings privately by tapping digital circles instead of marking a paper chart. Works offline in your browser.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B7%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="savings">
+<div class="wrap">
+<header><div><h1>Savings Challenge</h1><div class="date" id="date"></div></div>
+<div class="hbtn"><button class="ibtn" id="bSetup" type="button" aria-label="Plan: currency, denominations and survey" title="Plan &amp; survey"><i class="fa-solid fa-sliders"></i><span class="t">Plan</span></button></div></header>
+<div class="notice" id="notice"><i class="fa-solid fa-circle-info"></i><p id="nmsg"></p><button class="btn pri" id="nBackup">Back up now</button><button class="btn" id="nX">Dismiss</button></div>
+<div class="card dash">
+ <div>
+  <div class="lbl">Total saved</div><div class="big" id="saved"></div>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="barfill"></i></div>
+  <div class="ms" id="ms" aria-hidden="true"><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><div class="barrow"><span id="barlbl"></span><span id="pct"></span></div>
+ </div>
+ <div>
+  <div class="tiles"><div class="tile"><div class="lbl">Remaining</div><b id="remain"></b></div><div class="tile"><div class="lbl">Saved today</div><b id="today"></b></div><div class="tile"><div class="lbl">Circles done</div><b id="marked"></b></div><div class="tile"><div class="lbl">Circles left</div><b id="left"></b></div></div>
+  <div class="goalrow">
+   <label class="f">Savings goal<input class="g" id="goal" type="number" min="1" step="any" inputmode="decimal"></label>
+   <button class="btn" id="goalReset">Use plan total</button>
+   <button class="btn danger" id="reset"><i class="fa-solid fa-rotate-left"></i> Reset all</button>
+  </div>
+  <div class="note" id="maxnote" style="margin-top:10px"></div><div class="note" id="lastbk" style="margin-top:4px"></div>
+ </div>
+</div>
+<div class="colbar"><span class="lbl">Denominations</span><button class="btn" id="colAll" type="button">Collapse all</button></div>
+<main id="grid"></main>
+
+<footer><b>4ftrimg09</b><br><a href="https://alyx09.carrd.co/#websites" target="_blank" rel="noopener">My website</a><br><span class="note">v1.3.1 · Your data stays in this browser</span></footer>
+</div>
+
+<div class="fab" role="toolbar" aria-label="Undo and redo"><button type="button" id="undo" disabled aria-label="Undo" title="Undo (Ctrl+Z)"><i class="fa-solid fa-rotate-left"></i><span>Undo</span></button><button type="button" id="redo" disabled aria-label="Redo" title="Redo (Ctrl+Shift+Z)"><i class="fa-solid fa-rotate-right"></i><span>Redo</span></button></div>
+
+
+<script src="js/core.js"></script>
+<script src="js/savings.js"></script>
+</body>
+</html>

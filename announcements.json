@@ -1,1 +1,32 @@
-[{"id":3,"d":"Dec 2, 2026","t":"A fresh look","b":"Pick your own colors in Colors. Each denomination now uses its real coin or bill color."}]
+[
+  {
+    "id": 5,
+    "d": "Dec 5, 2026",
+    "t": "v1.2: Flexible circles, redo and a new Home",
+    "b": "Tap + at the end of any denomination to add a circle, − to remove one you added. Undo and Redo now cover everything, and there is a Home page and a floating menu."
+  },
+  {
+    "id": 4,
+    "d": "Dec 5, 2026",
+    "t": "v1.1: Undo, activity and safer backups",
+    "b": "Undo your last tap, see a Savings activity history, collapse denominations, and check your last backup date. Backups now include activity."
+  },
+  {
+    "id": 3,
+    "d": "Dec 2, 2026",
+    "t": "A fresh look",
+    "b": "Pick your own colors in Colors. Each denomination now uses its real coin or bill color."
+  },
+  {
+    "id": 2,
+    "d": "Dec 2, 2026",
+    "t": "Personalized plans",
+    "b": "Open Setup, answer 8 quick questions, and your circles get divided to match how you spend, in any currency."
+  },
+  {
+    "id": 1,
+    "d": "Dec 2, 2026",
+    "t": "Back up your progress",
+    "b": "Export a backup from time to time. It includes your survey settings, colors and every marked circle."
+  }
+]
