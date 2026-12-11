@@ -1,0 +1,202 @@
+/* ==========================================================================
+   themes.css — My Savings Challenge theme tokens (proposal, v1)
+   Load AFTER style.css.  Every theme sets the same 15 tokens.
+
+   TOKENS
+   --bg          page background (the 60%)
+   --card        cards, panels, modals, inputs-on-cards (the 30%)
+   --line        borders / dividers
+   --text        text drawn directly on --bg
+   --card-text   text drawn on --card   (differs from --text on Miku, Teto, Forest, TVA, Win95)
+   --accent      fills: progress bars, dots, active dock item, highlights (the 10%)
+   --accent-ink  the accent re-tuned to be READABLE as text/icon/link on --card (>= 4.5:1)
+   --pri         primary button fill (usually = --accent; differs where accent text fails)
+   --pri-text    text on primary buttons (>= 4.5:1 against --pri)
+   --nav-bg / --nav-text   floating dock + toolbar
+   --pos / --neg           +/- amounts in activity (replaces hardcoded #8fc29a / #e29a90)
+   OPTIONAL shape tokens: --r-card --r-pill --r-input --bevel --bw
+   ========================================================================== */
+
+:root{
+  --r-card:24px;--r-pill:999px;--r-input:13px;--bevel:none;--bw:1px;
+  --font-body:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"DM Serif Display",Georgia,serif;
+}
+/* Theme switches animate only colors, and only while html.theme-anim is set (added for ~250ms by JS) */
+html.theme-anim,html.theme-anim *{transition:background-color .25s ease,color .25s ease,border-color .25s ease,fill .25s ease!important}
+@media(prefers-reduced-motion:reduce){html.theme-anim,html.theme-anim *{transition:none!important}}
+
+/* Smoky Olive (current default) — dark */
+:root[data-theme="smoky-olive"]{
+  color-scheme:dark;
+  --bg:#11120D;--card:#1B1C15;--line:#565449;
+  --text:#FFFBF4;--card-text:#FFFBF4;
+  --accent:#D8CFBC;--accent-ink:#D8CFBC;
+  --pri:#D8CFBC;--pri-text:#11120D;
+  --nav-bg:#1B1C15;--nav-text:#FFFBF4;
+  --pos:#8FC29A;--neg:#E29A90;
+}
+/* Plant Green (current) — dark */
+:root[data-theme="plant-green"]{
+  color-scheme:dark;
+  --bg:#2B312B;--card:#232620;--line:#5E6B5C;
+  --text:#EEF1E8;--card-text:#EEF1E8;
+  --accent:#B5D9A8;--accent-ink:#B5D9A8;
+  --pri:#B5D9A8;--pri-text:#11120D;
+  --nav-bg:#232620;--nav-text:#EEF1E8;
+  --pos:#8FC29A;--neg:#E29A90;
+}
+/* Sunny Charcoal (current) — dark */
+:root[data-theme="sunny-charcoal"]{
+  color-scheme:dark;
+  --bg:#121212;--card:#1E1E1E;--line:#4A4A4A;
+  --text:#F3F1EC;--card-text:#F3F1EC;
+  --accent:#EDB91E;--accent-ink:#EDB91E;
+  --pri:#EDB91E;--pri-text:#11120D;
+  --nav-bg:#1E1E1E;--nav-text:#F3F1EC;
+  --pos:#8FC29A;--neg:#E29A90;
+}
+/* Hatsune Miku — light */
+:root[data-theme="miku"]{
+  color-scheme:light;
+  --bg:#1E242B;--card:#F4F7F8;--line:#C5D0D4;
+  --text:#F4F7F8;--card-text:#1E242B;
+  --accent:#39C5BB;--accent-ink:#247E78;
+  --pri:#39C5BB;--pri-text:#1E242B;
+  --nav-bg:#1E242B;--nav-text:#F4F7F8;
+  --pos:#1F7A5A;--neg:#B3261E;
+}
+/* Hatsune Miku Dark — dark */
+:root[data-theme="miku-dark"]{
+  color-scheme:dark;
+  --bg:#0F1215;--card:#1E242B;--line:#343E49;
+  --text:#F4F7F8;--card-text:#F4F7F8;
+  --accent:#39C5BB;--accent-ink:#39C5BB;
+  --pri:#39C5BB;--pri-text:#0F1215;
+  --nav-bg:#1E242B;--nav-text:#F4F7F8;
+  --pos:#8FC29A;--neg:#E29A90;
+}
+/* Kasane Teto — light */
+:root[data-theme="teto"]{
+  color-scheme:light;
+  --bg:#F9F6F6;--card:#FFFFFF;--line:#E3DCDD;
+  --text:#2B2D35;--card-text:#2B2D35;
+  --accent:#FF6B7A;--accent-ink:#C2515D;
+  --pri:#FF6B7A;--pri-text:#2B2D35;
+  --nav-bg:#2B2D35;--nav-text:#F9F6F6;
+  --pos:#1F7A3D;--neg:#B3261E;
+}
+/* Kasane Teto Dark — dark */
+:root[data-theme="teto-dark"]{
+  color-scheme:dark;
+  --bg:#16171C;--card:#2B2D35;--line:#444753;
+  --text:#F9F6F6;--card-text:#F9F6F6;
+  --accent:#FF6B7A;--accent-ink:#FF6B7A;
+  --pri:#FF6B7A;--pri-text:#16171C;
+  --nav-bg:#2B2D35;--nav-text:#F9F6F6;
+  --pos:#8FC29A;--neg:#E29A90;
+}
+/* Forest — dark */
+:root[data-theme="forest"]{
+  color-scheme:dark;
+  --bg:#1B3022;--card:#8FA893;--line:#6F8C75;
+  --text:#F2EFE9;--card-text:#14261B;
+  --accent:#F2EFE9;--accent-ink:#1B3022;
+  --pri:#1B3022;--pri-text:#F2EFE9;
+  --nav-bg:#14261B;--nav-text:#F2EFE9;
+  --pos:#1E6B3A;--neg:#9E2B22;
+  --r-card:28px;
+}
+/* Spider-Man — dark */
+:root[data-theme="spider"]{
+  color-scheme:dark;
+  --bg:#121316;--card:#16277A;--line:#3555C9;
+  --text:#FFFFFF;--card-text:#FFFFFF;
+  --accent:#E11D48;--accent-ink:#EC738E;
+  --pri:#E11D48;--pri-text:#FFFFFF;
+  --nav-bg:#0C0D10;--nav-text:#FFFFFF;
+  --pos:#8FC29A;--neg:#E29A90;
+  --r-card:10px;--r-pill:10px;--r-input:8px;
+}
+/* Loki — dark */
+:root[data-theme="loki"]{
+  color-scheme:dark;
+  --bg:#1C1F1E;--card:#262B29;--line:#5A4C16;
+  --text:#F1EFE6;--card-text:#F1EFE6;
+  --accent:#EAB308;--accent-ink:#EAB308;
+  --pri:#EAB308;--pri-text:#1C1F1E;
+  --nav-bg:#262B29;--nav-text:#F1EFE6;
+  --pos:#4ADE80;--neg:#E29A90;
+  --r-card:6px;--r-pill:6px;--r-input:6px;
+}
+/* TVA — light */
+:root[data-theme="tva"]{
+  color-scheme:light;
+  --bg:#EFE6D5;--card:#F8F1E2;--line:#3B2820;
+  --text:#3B2820;--card-text:#3B2820;
+  --accent:#E86A24;--accent-ink:#B0511B;
+  --pri:#E86A24;--pri-text:#2A1A12;
+  --nav-bg:#3B2820;--nav-text:#EFE6D5;
+  --pos:#1F7A3D;--neg:#B3261E;
+  --r-card:4px;--r-pill:4px;--r-input:3px;
+}
+/* TVA Dark — dark */
+:root[data-theme="tva-dark"]{
+  color-scheme:dark;
+  --bg:#1C120E;--card:#3B2820;--line:#6A4A3A;
+  --text:#EFE6D5;--card-text:#EFE6D5;
+  --accent:#E86A24;--accent-ink:#E9702D;
+  --pri:#E86A24;--pri-text:#1C120E;
+  --nav-bg:#3B2820;--nav-text:#EFE6D5;
+  --pos:#8FC29A;--neg:#E29A90;
+  --r-card:4px;--r-pill:4px;--r-input:3px;
+}
+/* Windows 95 — light */
+:root[data-theme="win95"]{
+  color-scheme:light;
+  --bg:#008080;--card:#C0C0C0;--line:#808080;
+  --text:#FFFFFF;--card-text:#000000;
+  --accent:#000080;--accent-ink:#000080;
+  --pri:#000080;--pri-text:#FFFFFF;
+  --nav-bg:#C0C0C0;--nav-text:#000000;
+  --pos:#006400;--neg:#B00000;
+  --r-card:0;--r-pill:0;--r-input:0;--bevel:inset -1px -1px #404040,inset 1px 1px #FFFFFF,inset -2px -2px #808080,inset 2px 2px #DFDFDF;
+}
+/* Pure Black & White — light */
+:root[data-theme="mono"]{
+  color-scheme:light;
+  --bg:#FFFFFF;--card:#FFFFFF;--line:#000000;
+  --text:#000000;--card-text:#000000;
+  --accent:#000000;--accent-ink:#000000;
+  --pri:#000000;--pri-text:#FFFFFF;
+  --nav-bg:#FFFFFF;--nav-text:#000000;
+  --pos:#000000;--neg:#000000;
+  --r-card:0;--r-pill:0;--r-input:0;--bw:2px;
+}
+/* Pure Black & White Dark — dark */
+:root[data-theme="mono-dark"]{
+  color-scheme:dark;
+  --bg:#000000;--card:#000000;--line:#FFFFFF;
+  --text:#FFFFFF;--card-text:#FFFFFF;
+  --accent:#FFFFFF;--accent-ink:#FFFFFF;
+  --pri:#FFFFFF;--pri-text:#000000;
+  --nav-bg:#000000;--nav-text:#FFFFFF;
+  --pos:#FFFFFF;--neg:#FFFFFF;
+  --r-card:0;--r-pill:0;--r-input:0;--bw:2px;
+}
+/* Twitter / X Dim — dark */
+:root[data-theme="x-dim"]{
+  color-scheme:dark;
+  --bg:#15202B;--card:#1E2732;--line:#2F3B47;
+  --text:#E7E9EA;--card-text:#E7E9EA;
+  --accent:#1D9BF0;--accent-ink:#1D9BF0;
+  --pri:#1A8CD8;--pri-text:#0B141C;
+  --nav-bg:#1E2732;--nav-text:#E7E9EA;
+  --pos:#8FC29A;--neg:#E29A90;
+}
+/* ---- Theme-specific character (optional, small, keeps the palettes honest) ---- */
+:root[data-theme="win95"] .card,:root[data-theme="win95"] .modal,:root[data-theme="win95"] .dock{box-shadow:var(--bevel);border:1px solid #000}
+:root[data-theme="win95"] body{font-family:Tahoma,"MS Sans Serif",Verdana,sans-serif}
+:root[data-theme="win95"] h1,:root[data-theme="win95"] h2,:root[data-theme="win95"] h3,:root[data-theme="win95"] .big,:root[data-theme="win95"] .home-big,:root[data-theme="win95"] .hn{font-family:Tahoma,"MS Sans Serif",Verdana,sans-serif;font-weight:700;letter-spacing:0}
+:root[data-theme="mono"] .card,:root[data-theme="mono"] .btn,:root[data-theme="mono-dark"] .card,:root[data-theme="mono-dark"] .btn{border-width:var(--bw)}
+:root[data-theme="tva"] body,:root[data-theme="tva-dark"] body{font-family:"Courier New",ui-monospace,monospace}
