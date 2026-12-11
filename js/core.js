@@ -11,13 +11,16 @@ var FB=["#f2b8c6","#f5cfa0","#f3e4a1","#bfe3b4","#a8dcd1","#a9cbee","#c9b8ee","#
 function colorFor(code,v,i){return(COL[code]&&COL[code][v])||FB[i%8]}
 function isCoin(code,v){return({PHP:v<=20,USD:v<1,EUR:v<=2,GBP:v<=2,JPY:v<=500})[code]===true}
 var THEMES={"Smoky Olive":{bg:"#11120D",card:"#1b1c15",line:"#565449",accent:"#D8CFBC",text:"#FFFBF4"},"Plant Green":{bg:"#2b312b",card:"#232620",line:"#5e6b5c",accent:"#b5d9a8",text:"#eef1e8"},"Sunny Charcoal":{bg:"#121212",card:"#1e1e1e",line:"#4a4a4a",accent:"#EDB91E",text:"#f3f1ec"}};
+var THEME_LIST=[["smoky-olive","Smoky Olive"],["plant-green","Plant Green"],["sunny-charcoal","Sunny Charcoal"],["miku","Hatsune Miku"],["miku-dark","Miku Dark"],["teto","Kasane Teto"],["teto-dark","Teto Dark"],["forest","Forest"],["spider","Spider-Man"],["loki","Loki"],["tva","TVA"],["tva-dark","TVA Dark"],["win95","Windows 95"],["mono","Black & White"],["mono-dark","B&W Dark"],["x-dim","X Dim"]];
+var SLUG={"Smoky Olive":"smoky-olive","Plant Green":"plant-green","Sunny Charcoal":"sunny-charcoal"};
+function validTheme(n){return n==="custom"||THEME_LIST.some(function(t){return t[0]===n})}
 var CLASSIC=[[1,100],[5,100],[10,50],[20,50],[50,30],[100,20],[500,10],[1000,5]].map(function(a){return{v:a[0],n:a[1]}});
 var Q=[["I spend most of my money before I think about saving.",-1],["Most of my expenses are small and frequent (fares, snacks, load).",-1],["My change usually comes back as coins.",-1],["I mostly handle bills rather than coins.",1],["I often go whole days without spending anything.",1],["When I try, I can set aside a big amount at once.",1],["I spend more than I plan to.",-1],["I’d rather save a little every day than a lot once in a while.",-1]];
 var ANN=[{id:5,d:"Dec 5, 2026",t:"v1.2: Flexible circles, redo and a new Home",b:"Tap + at the end of any denomination to add a circle, − to remove one you added. Undo and Redo now cover everything, and there is a Home page and a floating menu."},{id:4,d:"Dec 5, 2026",t:"v1.1: Undo, activity and safer backups",b:"Undo your last tap, see a Savings activity history, collapse denominations, and check your last backup date. Backups now include activity."},{id:3,d:"Dec 2, 2026",t:"A fresh look",b:"Pick your own colors in Colors. Each denomination now uses its real coin or bill color."},{id:2,d:"Dec 2, 2026",t:"Personalized plans",b:"Open Setup, answer 8 quick questions, and your circles get divided to match how you spend, in any currency."},{id:1,d:"Dec 2, 2026",t:"Back up your progress",b:"Export a backup from time to time. It includes your survey settings, colors and every marked circle."}];
 var stErr=false,locked=false,dis=false,lastF=null;
 var hooks={rebuild:function(){},paint:function(){}};
 var state=fresh();
-function fresh(){return{goal:15600,cur:{code:"PHP",sym:"₱",ladder:PRE.PHP.l.slice()},plan:CLASSIC.map(function(p){return{v:p.v,n:p.n,b:p.n}}),marks:null,survey:{ans:[],s:null},theme:Object.assign({},THEMES["Smoky Olive"]),lastExport:0,seen:0,log:[],legacy:0,coll:{},since:0,hist:{u:[],r:[]},v:4}}
+function fresh(){return{goal:15600,cur:{code:"PHP",sym:"₱",ladder:PRE.PHP.l.slice()},plan:CLASSIC.map(function(p){return{v:p.v,n:p.n,b:p.n}}),marks:null,survey:{ans:[],s:null},theme:Object.assign({},THEMES["Smoky Olive"]),themeName:"smoky-olive",lastExport:0,seen:0,log:[],legacy:0,coll:{},since:0,hist:{u:[],r:[]},v:4}}
 function blankMarks(plan){var m={};plan.forEach(function(p){m[p.v]=new Array(p.n).fill(false)});return m}
 state.marks=blankMarks(state.plan);
 function fmt(x){return state.cur.sym+(Math.round(x*100)/100).toLocaleString("en-US")}
@@ -31,6 +34,9 @@ function clean(o){
  var c=o.cur||{};s.cur={code:String(c.code||"Custom").slice(0,8),sym:String(c.sym||"¤").replace(/[<>"'&]/g,"").slice(0,4)||"¤",ladder:Array.isArray(c.ladder)&&c.ladder.length?c.ladder.map(Number).filter(function(x){return x>0}):PRE.PHP.l.slice()};
  if(o.survey&&Array.isArray(o.survey.ans))s.survey={ans:o.survey.ans.slice(0,Q.length).map(function(x){return x>=1&&x<=5?x:0}),s:typeof o.survey.s==="number"?o.survey.s:null};
  if(o.theme)Object.keys(s.theme).forEach(function(k){if(/^#[0-9a-f]{6}$/i.test(o.theme[k]))s.theme[k]=o.theme[k]});
+ /* themeName: new saves have it; older saves keep their look (matching preset, else custom) */
+ if(validTheme(o.themeName))s.themeName=o.themeName;
+ else{var m="custom";Object.keys(THEMES).forEach(function(n){var t=THEMES[n];if(Object.keys(t).every(function(k){return String(s.theme[k]).toLowerCase()===t[k].toLowerCase()}))m=SLUG[n]});s.themeName=m}
  s.lastExport=+o.lastExport||0;s.seen=+o.seen||0;s.since=Math.max(0,Math.floor(+o.since)||0);s.v=4;
  if(o.coll&&typeof o.coll==="object")Object.keys(o.coll).forEach(function(k){if(s.marks[k]&&typeof o.coll[k]==="boolean")s.coll[k]=o.coll[k]});
  /* activity log: old saves have none, so existing progress is kept as undated "legacy" progress, never invented dates */
@@ -60,9 +66,14 @@ function chrome(page){
 chrome(document.body.dataset.page);
 /* theme */
 function lum(h){var n=parseInt(h.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return(.299*r+.587*g+.114*b)/255}
-function applyTheme(){var t=state.theme,r=document.documentElement.style;
- r.setProperty("--bg",t.bg);r.setProperty("--card",t.card);r.setProperty("--line",t.line);r.setProperty("--accent",t.accent);r.setProperty("--text",t.text);
- r.setProperty("--on",lum(t.accent)>.55?"#11120D":"#FFFBF4");r.colorScheme=lum(t.bg)>.5?"light":"dark"}
+var THEME_VARS=["--bg","--card","--line","--accent","--text","--on"];
+function applyTheme(){var d=document.documentElement,r=d.style,n=state.themeName||"custom";
+ if(n==="custom"||!validTheme(n)){var t=state.theme;d.removeAttribute("data-theme");
+  r.setProperty("--bg",t.bg);r.setProperty("--card",t.card);r.setProperty("--line",t.line);r.setProperty("--accent",t.accent);r.setProperty("--text",t.text);
+  r.setProperty("--on",lum(t.accent)>.55?"#11120D":"#FFFBF4");r.colorScheme=lum(t.bg)>.5?"light":"dark"}
+ else{THEME_VARS.forEach(function(p){r.removeProperty(p)});r.removeProperty("color-scheme");d.setAttribute("data-theme",n)}
+ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",getComputedStyle(d).getPropertyValue("--bg").trim()||state.theme.bg)}
+function currentColors(){var cs=getComputedStyle(document.documentElement),o={};Object.keys(state.theme).forEach(function(k){var v=cs.getPropertyValue("--"+k).trim();o[k]=/^#[0-9a-f]{6}$/i.test(v)?v:state.theme[k]});return o}
 /* plan generator */
 function calcS(ans){var t=0,n=0;ans.forEach(function(a,i){if(a>=1){var x=(a-1)/4;t+=Q[i][1]>0?x:1-x;n++}});return n?t/n:0.5}
 function makePlan(T,ladder,s){
@@ -148,7 +159,7 @@ function openSetup(){
   upd()})}
 
 /* backup */
-function exportJSON(){return JSON.stringify({app:"my-savings-challenge",version:4,exportedAt:new Date().toISOString(),goal:state.goal,cur:state.cur,plan:state.plan,marks:state.marks,survey:state.survey,theme:state.theme,log:state.log,legacy:state.legacy,coll:state.coll,since:0},null,1)}
+function exportJSON(){return JSON.stringify({app:"my-savings-challenge",version:4,exportedAt:new Date().toISOString(),goal:state.goal,cur:state.cur,plan:state.plan,marks:state.marks,survey:state.survey,theme:state.theme,themeName:state.themeName,log:state.log,legacy:state.legacy,coll:state.coll,since:0},null,1)}
 function stamp(){state.lastExport=Date.now();state.since=0;save();hooks.paint()}
 function openBackup(){
  var j=exportJSON();
